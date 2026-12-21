@@ -199,7 +199,7 @@ const H2={name:"Golden Tulip Media Hotel",lat:25.0998,lng:55.1787,hotel:true};
    leg = comment on arrive à cette étape depuis la précédente
    via = points intermédiaires pour dessiner le trajet */
 const DAYS=[
-{ id:1,k:"Jour 1",date:"Lundi 29 mars",title:"Vieux Dubaï",color:"#e8b04b",
+{ id:1,k:"Lundi",date:"Lundi 29 mars",title:"Vieux Dubaï",color:"#e8b04b",
   sum:"Al Seef, Al Fahidi, BurJuman, abra sur la Creek, souks, Deira City Centre, Dubai Frame, musée du Futur et coucher de soleil à Downtown.",
   warn:"Check-in vers 14h : vous déposez juste les valises le matin. Le p'tit dej du 29 n'est pas compris.",
   stops:[
@@ -219,7 +219,7 @@ const DAYS=[
   {t:"20:00",n:"Fontaines du Dubai Mall",lat:25.1958,lng:55.2775,leg:["walk","Devant le mall"],p:"Gratuit",note:"Show toutes les 30 min. Vous reviendrez mardi."},
   {...H1,t:"21:30",n:"Retour hôtel",leg:["metro","Burj Khalifa / Dubai Mall → Emirates (rouge, direct)"],via:red("Burj Khalifa / Dubai Mall","Emirates"),p:"",note:"Partez vers 20h30."}
  ]},
-{ id:2,k:"Jour 2",date:"Mardi 30 mars",title:"Golden Tulip, Downtown & Burj Khalifa",color:"#3fb6f0",
+{ id:2,k:"Mardi",date:"Mardi 30 mars",title:"Golden Tulip, Downtown & Burj Khalifa",color:"#3fb6f0",
   sum:"Changement d'hôtel, Dubai Mall, City Walk, montée au Burj Khalifa au coucher du soleil, resto vue Burj et fontaines.",
   stops:[
   {...H1,t:"11:45",n:"Check-out Holiday Inn",p:"",note:"Valises avec vous : le métro accepte une grosse valise + un sac par personne."},
@@ -231,7 +231,7 @@ const DAYS=[
   {t:"21:15",n:"Fontaines + balade Downtown",lat:25.1949,lng:55.2752,leg:["walk","Sur le lac, juste devant"],p:"Gratuit",note:"Show toutes les 30 min dès 18h. Puis balade sur le Boulevard et Souk Al Bahar."},
   {...H2,t:"22:45",n:"Retour hôtel",leg:["metro","Burj Khalifa / Dubai Mall → Dubai Internet City (rouge direct)"],via:red("Burj Khalifa / Dubai Mall","Dubai Internet City"),p:"",note:""}
  ]},
-{ id:3,k:"Jour 3",date:"Mercredi 31 mars",title:"Journée tranquille",color:"#ec5fa6",
+{ id:3,k:"Mercredi",date:"Mercredi 31 mars",title:"Journée tranquille",color:"#ec5fa6",
   sum:"Plage à Kite Beach le matin, Ibn Battuta, coucher de soleil à JBR, Ain Dubai illuminé, Marina de nuit et dîner au Marina Mall.",
   stops:[
   {...H2,t:"10:30",n:"Départ plage",p:"",note:"P'tit dej avant de partir. Maillots et serviette."},
@@ -243,7 +243,7 @@ const DAYS=[
   {t:"20:45",n:"Dubai Marina Mall : dîner",lat:25.0765,lng:55.1405,leg:["walk","Juste à côté"],p:"Dîner ≈ 12 €",note:"Dîner à la Marina, puis un tour dans le mall."},
   {...H2,t:"22:30",n:"Retour hôtel",leg:["metro","Tram jusqu’à DMCC, puis métro rouge → Dubai Internet City"],via:red("DMCC","Dubai Internet City"),p:"",note:""}
  ]},
-{ id:4,k:"Jour 4",date:"Jeudi 1er avril",title:"Burj Al Arab & Safari",color:"#f08a24",
+{ id:4,k:"Jeudi",date:"Jeudi 1er avril",title:"Burj Al Arab & Safari",color:"#f08a24",
   sum:"Jet ski face au Burj Al Arab le matin, plage Umm Suqeim et Madinat Jumeirah, safari dans le désert l'après-midi.",
   warn:"Vérifiez sur vos bons de réservation le point de départ du jet ski et l'heure exacte de prise en charge du safari.",
   stops:[
@@ -254,7 +254,7 @@ const DAYS=[
   {...H2,t:"13:00",n:"Retour hôtel, douche",leg:["bus","Bus 8 depuis Souk Madinat"],p:"",note:"Récupérez avant le désert. Option bus moins chère : la ligne 8 (arrêt près de Wild Wadi, direction Ibn Battuta) jusque vers Internet City. Plus long : vérifiez sur S'hail avant."},
   {t:"15:00",n:"Safari dans le désert",lat:24.9850,lng:55.6200,leg:["pickup","Prise en charge en 4x4 à l'hôtel (≈ 45 min)"],p:"37 € par personne · dîner barbecue",note:"Prise en charge à l'hôtel, prenez l'option 7h avec dîner. Ne mangez pas 2 à 3h avant. Dunes, coucher de soleil, camp et dîner. Retour à l'hôtel vers 21h-22h."}
  ]},
-{ id:5,k:"Jour 5",date:"Vendredi 2 avril",title:"Jumu'a, Marina & The Palm",color:"#a98bfa",
+{ id:5,k:"Vendredi",date:"Vendredi 2 avril",title:"Jumu'a, Marina & The Palm",color:"#a98bfa",
   sum:"Jumu'a à la mosquée Al Rahim, retour à l'hôtel, VIEW 180, puis Mall of the Emirates et dernière soirée à Downtown.",
   stops:[
   {...H2,t:"11:15",n:"Départ pour la Jumu'a",p:"",note:""},
@@ -268,7 +268,7 @@ const DAYS=[
   {t:"22:40",n:"Fontaines + balade Downtown",lat:25.1958,lng:55.2775,leg:["walk","Devant le mall"],p:"Gratuit",note:"Show toutes les 30 min. On chill au bord du lac."},
   {...H2,t:"00:00",n:"Retour hôtel",leg:["metro","Burj Khalifa / Dubai Mall → Dubai Internet City (rouge direct)"],via:red("Burj Khalifa / Dubai Mall","Dubai Internet City"),p:"",note:"Partez vers 23h, le métro roule tard le vendredi."}
  ]},
-{ id:6,k:"Jour 6",date:"Samedi 3 avril",title:"Abu Dhabi & départ",color:"#2fb35c",
+{ id:6,k:"Samedi",date:"Samedi 3 avril",title:"Abu Dhabi & départ",color:"#2fb35c",
   sum:"Bus vers Abu Dhabi, consigne, plage de Saadiyat, Louvre, Etihad Towers, Emirates Palace, Marina Mall, mosquée au coucher du soleil, Corniche puis bus vers l'aéroport.",
   warn:"Les lignes et horaires des bus à Abu Dhabi sont à vérifier sur Google Maps ou l'appli Darbi avant de partir.",
   stops:[
@@ -466,12 +466,12 @@ function renderPanel(){
     document.getElementById("cp").onclick=e=>{navigator.clipboard.writeText(textVersion());e.target.textContent="Copié ✓"};return;}
   if(curDay===0){
     P.innerHTML=`<div class="dayhead"><div class="k">6 jours</div><h2>Vue d'ensemble</h2></div><div class="ov">`+
-     DAYS.map(d=>`<div class="ovday" data-d="${d.id}"><div class="r"><span class="num" style="background:${d.color};width:24px;height:24px;font-size:12px">${d.id}</span><b>${d.title}</b><span class="d" style="margin-left:auto">${d.date}</span></div><p>${d.sum}</p></div>`).join("")+`</div>`;
+     DAYS.map(d=>`<div class="ovday" data-d="${d.id}"><div class="r"><span class="num" style="background:${d.color};width:24px;height:24px;font-size:11px">${d.k.slice(0,3)}</span><b>${d.title}</b><span class="d" style="margin-left:auto">${d.date}</span></div><p>${d.sum}</p></div>`).join("")+`</div>`;
     P.querySelectorAll(".ovday").forEach(e=>e.onclick=()=>{curDay=+e.dataset.d;render();});return;
   }
   const d=DAYS.find(x=>x.id===curDay);
   const modes=[...new Set(d.stops.filter(s=>s.leg).map(s=>s.leg[0]))];
-  let h=`<div class="dayhead"><div class="k">${d.k} · ${d.date}</div><h2>${d.title}</h2>
+  let h=`<div class="dayhead"><div class="k">${d.date}</div><h2>${d.title}</h2>
     <div class="chips">${modes.map(m=>`<span class="chip"><i style="background:${MODES[m].hex}"></i>${MODES[m].l}</span>`).join("")}</div>
     ${d.warn?`<div class="warn">${d.warn}</div>`:""}</div>`;
   d.stops.forEach((s,i)=>{
@@ -512,12 +512,12 @@ function budgetHTML(){
 }
 
 function textVersion(){
-  let t="Voyage Dubai\n\nprogramme quotidien (sauf J1 et J4) :\n\n8h30 : réveil\n9h : p'tit dej à l'hôtel\n9h45 : piscine / salle\n10h45 : bonne douche\n11h15 : départ\n\ndepense factuelle :\n\n";
+  let t="Voyage Dubai\n\nprogramme quotidien (sauf lundi et jeudi) :\n\n8h30 : réveil\n9h : p'tit dej à l'hôtel\n9h45 : piscine / salle\n10h45 : bonne douche\n11h15 : départ\n\ndepense factuelle :\n\n";
   BUDGET.forEach(([g,rows])=>rows.forEach(r=>t+=`${r[0]}${r[1]?" ("+r[1]+")":""} : ${r[2]}\n`));
   t+=`\nTotal sur place ${TOTAL}\n\nVoyage complet par personne :\n`;
   GRAND.forEach(r=>t+=`${r[0]} (${r[1]}) : ${r[2]}\n`);
   t+="\nProgramme :\n";
-  DAYS.forEach(d=>{t+=`\njour ${d.id} : ${d.date.toLowerCase()} (${d.title})\n\n`;
+  DAYS.forEach(d=>{t+=`\n${d.date.toLowerCase()} (${d.title})\n\n`;
     d.stops.forEach((s,i)=>{if(s.hotel&&i>0&&i===d.stops.length-1)return;
       t+=`${s.t.replace(":","h")} : ${s.n}${GEO[d.id+"-"+i]?" ["+GEO[d.id+"-"+i].map(segText).join(" + ")+"]":""}${s.p&&!s.hotel?" ( "+s.p+" )":""}\n`;});});
   t+="\nPetit tips :\n\n"+TIPS.map(x=>"- "+x[0]+" : "+x[1].replace(/<[^>]+>/g,"")).join("\n");
