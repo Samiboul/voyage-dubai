@@ -32,7 +32,7 @@ header .sub{color:var(--mut);font-size:12px}
 aside{grid-column:2;grid-row:2;display:flex;flex-direction:column;min-height:0;background:var(--panel);border-left:1px solid var(--line)}
 
 .tabs{display:flex;gap:2px;padding:10px 12px 0;border-bottom:1px solid var(--line)}
-.tab{padding:8px 12px;font-size:13px;font-weight:600;color:var(--mut);border-bottom:2px solid transparent;margin-bottom:-1px}
+.tab{white-space:nowrap;padding:8px 9px;font-size:13px;font-weight:600;color:var(--mut);border-bottom:2px solid transparent;margin-bottom:-1px}
 .tab.on{color:var(--txt);border-color:var(--acc)}
 .scroll{flex:1;overflow-y:auto;overflow-x:hidden;touch-action:pan-y;padding:14px 14px 40px}
 .scroll::-webkit-scrollbar{width:6px}.scroll::-webkit-scrollbar-thumb{background:#3a3a36;border-radius:9px}
@@ -151,6 +151,7 @@ pre{white-space:pre-wrap;font:12.5px/1.55 ui-monospace,Consolas,monospace;backgr
     <div class="grip" id="grip" role="button" aria-label="Agrandir ou réduire le programme"><i></i></div>
     <div class="tabs" id="tabs">
       <button class="tab on" data-t="plan">Programme</button>
+      <button class="tab" data-t="resa">Vol &amp; hôtel</button>
       <button class="tab" data-t="budget">Budget</button>
       <button class="tab" data-t="tips">Tips</button>
       <button class="tab" data-t="texte">Texte</button>
@@ -312,6 +313,38 @@ const BUDGET=[
 ];
 const TOTAL="≈ 430 € par personne (safari et jet ski compris)";
 
+/* vols et hôtels : [libellé, détail, montant] */
+const RESA=[
+ ["Vol aller · dim. 28 → lun. 29 mars",[
+  ["Lyon → Istanbul","18:25 → 22:35 · A321neo",""],
+  ["Escale à Istanbul","2h10",""],
+  ["Istanbul → Dubaï (DXB)","00:45 → 06:15 · Boeing 787-9",""]]],
+ ["Vol retour · dim. 4 avril",[
+  ["Abu Dhabi (AUH) → Istanbul","01:35 → 05:25 · A321neo (nuit de samedi à dimanche)",""],
+  ["Escale à Istanbul","1h55",""],
+  ["Istanbul → Lyon","07:20 → 09:35 · A321neo",""]]],
+ ["Hôtels (2 adultes)",[
+  ["Holiday Inn Express Dubai Airport","29 → 30 mars · annulation gratuite","76 €"],
+  ["Golden Tulip Media Hotel","30 mars → 3 avril · débit prévu le 25 mars · annulation gratuite","378,13 €"]]],
+ ["À deux",[
+  ["Vols, déjà payés","Turkish Airlines","981,68 €"],
+  ["Hébergement, à payer","les deux hôtels","454,13 €"],
+  ["Total","","1 435,81 €"]]],
+ ["Par personne",[
+  ["Vols, déjà payés","","490,84 €"],
+  ["Hébergement, à payer","","≈ 227,07 €"],
+  ["Total vol + hôtel","","≈ 717,91 €"]]]
+];
+const GRAND=[
+  ["Vols","déjà payés","490,84 €"],
+  ["Hôtels","à payer","≈ 227,07 €"],
+  ["Activités, bouffe, transports, shopping","sur place, détail ci-dessous","≈ 429,60 €"],
+  ["Total du voyage","par personne","≈ 1 148 €"],
+  ["Reste à payer","hôtels + sur place","≈ 657 €"]
+];
+const tableHTML=rows=>`<table>${rows.map(r=>`<tr><td>${r[0]}${r[1]?`<small>${r[1]}</small>`:""}</td><td>${r[2]}</td></tr>`).join("")}</table>`;
+const resaHTML=()=>RESA.map(([g,rows])=>`<h4>${g}</h4>${tableHTML(rows)}`).join("");
+
 const TIPS=[
  ["Abu Dhabi en bus","Achetez une carte Hafilat (≈ 10 AED) en arrivant à la gare routière : pas d'espèces dans les bus. Vérifiez chaque ligne sur l'appli Darbi ou Google Maps."],
  ["Bus","À Dubaï, la carte Nol marche aussi dans les bus. Vérifiez le trajet et les horaires sur l'appli officielle S'hail (RTA), et comparez avec Google Maps. La ligne 8 longe la plage de Jumeirah (Burj Al Arab). À Abu Dhabi il faut une autre carte, Hafilat (≈ 10 AED)."],
@@ -425,6 +458,7 @@ document.querySelectorAll(".tab").forEach(t=>t.onclick=()=>{curTab=t.dataset.t;s
 
 function renderPanel(){
   const P=document.getElementById("panel");P.scrollTop=0;
+  if(curTab==="resa") return P.innerHTML=resaHTML();
   if(curTab==="budget") return P.innerHTML=budgetHTML();
   if(curTab==="tips") return P.innerHTML=TIPS.map(t=>`<div class="tip"><b>${t[0]}</b>${t[1]}</div>`).join("");
   if(curTab==="texte"){P.innerHTML=`<button class="copy" id="cp">Copier</button><h4>Version texte</h4><pre id="txt">${esc(textVersion())}</pre>`;
@@ -471,15 +505,17 @@ function select(key,fly){
 }
 
 function budgetHTML(){
-  return BUDGET.map(([g,rows])=>`<h4>${g}</h4><table>${rows.map(r=>`<tr><td>${r[0]}${r[1]?`<small>${r[1]}</small>`:""}</td><td>${r[2]}</td></tr>`).join("")}</table>`).join("")+
-   `<table><tr class="tot"><td>Total</td><td>${TOTAL}</td></tr></table>
+  return `<h4>Voyage complet, par personne</h4>${tableHTML(GRAND)}`+BUDGET.map(([g,rows])=>`<h4>${g}</h4><table>${rows.map(r=>`<tr><td>${r[0]}${r[1]?`<small>${r[1]}</small>`:""}</td><td>${r[2]}</td></tr>`).join("")}</table>`).join("")+
+   `<table><tr class="tot"><td>Total sur place</td><td>${TOTAL}</td></tr></table>
    <p style="color:var(--dim);font-size:12px;margin-top:8px">1 € ≈ 3,97 AED. Prix à revérifier au moment de réserver.</p>`;
 }
 
 function textVersion(){
   let t="Voyage Dubai\n\nprogramme quotidien (sauf J1 et J4) :\n\n8h30 : réveil\n9h : p'tit dej à l'hôtel\n9h45 : piscine / salle\n10h45 : bonne douche\n11h15 : départ\n\ndepense factuelle :\n\n";
   BUDGET.forEach(([g,rows])=>rows.forEach(r=>t+=`${r[0]}${r[1]?" ("+r[1]+")":""} : ${r[2]}\n`));
-  t+=`\nTotal ${TOTAL}\n\nProgramme :\n`;
+  t+=`\nTotal sur place ${TOTAL}\n\nVoyage complet par personne :\n`;
+  GRAND.forEach(r=>t+=`${r[0]} (${r[1]}) : ${r[2]}\n`);
+  t+="\nProgramme :\n";
   DAYS.forEach(d=>{t+=`\njour ${d.id} : ${d.date.toLowerCase()} (${d.title})\n\n`;
     d.stops.forEach((s,i)=>{if(s.hotel&&i>0&&i===d.stops.length-1)return;
       t+=`${s.t.replace(":","h")} : ${s.n}${GEO[d.id+"-"+i]?" ["+GEO[d.id+"-"+i].map(segText).join(" + ")+"]":""}${s.p&&!s.hotel?" ( "+s.p+" )":""}\n`;});});
