@@ -289,10 +289,10 @@ const DAYS=[
 
 /* ---------- Budget (par personne) ---------- */
 const BUDGET=[
- ["Transports : ≈ 55 €",[
+ ["Transports : ≈ 59 €",[
   ["Métro, tram et bus au ticket","carte Nol Silver + recharges","≈ 20 €"],
   ["Taxis","ton objectif, serré : voir Tips","25 €"],
-  ["Bus vers et dans Abu Dhabi","E101 + bus locaux","≈ 10 €"]]],
+  ["Bus vers et dans Abu Dhabi","E101, carte Hafilat, bus locaux et aéroport","≈ 14 €"]]],
  ["Activités : ≈ 164 €",[
   ["Burj Khalifa 124-125","juste après le coucher du soleil","≈ 48 €"],
   ["VIEW 180","vendredi","25 €"],
@@ -311,7 +311,7 @@ const BUDGET=[
   ["SIM du Tourist","4 Go + 30 min, numéro local","12 €"],
   ["Consigne à bagages","samedi, partagée à deux","≈ 7 €"]]]
 ];
-const TOTAL="≈ 430 € par personne (safari et jet ski compris)";
+const TOTAL="≈ 434 € par personne (safari et jet ski compris)";
 
 /* vols et hôtels : [libellé, détail, montant] */
 const RESA=[
@@ -338,9 +338,9 @@ const RESA=[
 const GRAND=[
   ["Vols","déjà payés","490,84 €"],
   ["Hôtels","à payer","≈ 227,07 €"],
-  ["Activités, bouffe, transports, shopping","sur place, détail ci-dessous","≈ 429,60 €"],
-  ["Total du voyage","par personne","≈ 1 148 €"],
-  ["Reste à payer","hôtels + sur place","≈ 657 €"]
+  ["Activités, bouffe, transports, shopping","sur place, détail ci-dessous","≈ 433,60 €"],
+  ["Total du voyage","par personne","≈ 1 152 €"],
+  ["Reste à payer","hôtels + sur place","≈ 661 €"]
 ];
 const tableHTML=rows=>`<table>${rows.map(r=>`<tr><td>${r[0]}${r[1]?`<small>${r[1]}</small>`:""}</td><td>${r[2]}</td></tr>`).join("")}</table>`;
 const resaHTML=()=>RESA.map(([g,rows])=>`<h4>${g}</h4>${tableHTML(rows)}`).join("");
